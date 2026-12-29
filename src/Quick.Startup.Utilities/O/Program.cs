@@ -13,11 +13,12 @@ public class Program
 
     static void Main(string[] args)
     {
+        //args = new[] { "ag", "ef" };
         Profile = CalculateProfile();
 
         if (args.Length == 0)
         {
-            Console.WriteLine("Usage: o bs | o vs <param> | o g <p|r> | o gitb <args>");
+            Console.WriteLine("Usage: o bs | o vs <param> | o vsc <param> | o ag <param> | o g <p|r> | o gitb <args>");
             return;
         }
 
@@ -39,6 +40,13 @@ public class Program
         {
             var utility = new VsCodeUtility();
             utility.Run(args.Skip(1).ToArray(), Profile.GetVsCodeFoldersMappings());
+            return;
+        }
+
+        if (args[0].Equals("ag", StringComparison.OrdinalIgnoreCase))
+        {
+            var utility = new AntigravityUtility();
+            utility.Run(args.Skip(1).ToArray(), Profile.GetRepoMappings());
             return;
         }
 

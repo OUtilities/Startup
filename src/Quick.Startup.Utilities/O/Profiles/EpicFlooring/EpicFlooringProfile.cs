@@ -34,7 +34,7 @@ namespace O.Profiles.EpicFlooring
         {
             return new()
             {
-                { "ef", @"C:\_Projects\EpicFlooring\EpicFlooring\src\EpicFlooring.Angular" }
+                { "ef", @"C:\_Projects\EpicFlooring\EpicFlooring\src\EpicFlooring.Site" }
             };
         }
 
@@ -42,7 +42,8 @@ namespace O.Profiles.EpicFlooring
         {
             powerShellExecutor.RunPowerShellCommandAsAdmin("o gitb ef", PowerShellMode.CloseInTheEnd);
             powerShellExecutor.RunPowerShellCommandAsAdmin("o vs ef", PowerShellMode.CloseInTheEnd);
-            powerShellExecutor.RunPowerShellCommandAsAdmin("o vsc ef", PowerShellMode.CloseInTheEnd);
+            powerShellExecutor.RunPowerShellCommandAsAdmin("o ag ef", PowerShellMode.CloseInTheEnd);
+            //powerShellExecutor.RunPowerShellCommandAsAdmin("o vsc ef", PowerShellMode.CloseInTheEnd);
             powerShellExecutor.RunPowerShellCommandAsAdmin("o ssms", PowerShellMode.CloseInTheEnd);
         }
 
@@ -51,9 +52,9 @@ namespace O.Profiles.EpicFlooring
             batFileExecutor.Run("Chrome.bat");
             batFileExecutor.Run("Telegram.bat");
             batFileExecutor.Run("NotepadPlusPlus.bat");
-            batFileExecutor.Run("SnippingTool.bat");
+            //batFileExecutor.Run("SnippingTool.bat");
             //batFileExecutor.Run("Postman.bat");
-            batFileExecutor.Run("PowerShell.bat", runAsAdmin: true);
+            //batFileExecutor.Run("PowerShell.bat", runAsAdmin: true);
         }
     }
 }
